@@ -210,6 +210,30 @@ const main = {
     },
     proyek: [
       {
+        type: "",
+        link: {},
+        title: "Flowtomasi – WhatsApp Workflow Automation",
+        desc: "Platform otomasi alur kerja visual <i>(node-based canvas)</i> untuk WhatsApp yang mengintegrasikan <b>AI Assistant Hub</b>, penjadwalan siaran, dan routing dokumen bisnis secara cerdas. Mengadopsi arsitektur <b>Backend-Driven UI (BDUI)</b> pada kanvas interaktif untuk konfigurasi logika dinamis langsung dari backend, serta dilengkapi fitur <b><i>Intent Analysis</i></b> dan eksekusi multi-agen AI secara <i>real-time</i>.",
+        detil: [
+          "Workflow Automation",
+          "Node-based Builder",
+          "Backend-Driven UI (BDUI)",
+          "Laravel",
+          "Vue 3",
+          "AI Assistant Hub",
+          "Intent Analysis",
+          "WhatsApp Integration",
+          "Live Debugger",
+        ],
+        image: [
+          "/dist/assets/proyek/flowtomasi/1.png",
+          "/dist/assets/proyek/flowtomasi/2.png",
+          "/dist/assets/proyek/flowtomasi/3.png",
+          "/dist/assets/proyek/flowtomasi/4.png",
+          "/dist/assets/proyek/flowtomasi/5.png",
+        ],
+      },
+      {
         type: "web",
         link: {
           web: "https://nusantaracert.com/",
@@ -657,6 +681,30 @@ const main = {
       ],
     },
     proyek: [
+      {
+        type: "",
+        link: {},
+        title: "Flowtomasi – WhatsApp Workflow Automation",
+        desc: "A node-based visual workflow automation platform for WhatsApp featuring an intelligent <b>AI Assistant Hub</b>, scheduled broadcasts, and automated business document routing. Architected with <b>Backend-Driven UI (BDUI)</b> on an interactive canvas to deploy dynamic custom node schemas directly from the backend, integrated with <b>Intent Analysis</b> and real-time multi-agent AI execution across personal and group chats.",
+        detil: [
+          "Workflow Automation",
+          "Node-based Builder",
+          "Backend-Driven UI (BDUI)",
+          "Laravel",
+          "Vue 3",
+          "AI Assistant Hub",
+          "Intent Analysis",
+          "WhatsApp Integration",
+          "Live Debugger",
+        ],
+        image: [
+          "/dist/assets/proyek/flowtomasi/1.png",
+          "/dist/assets/proyek/flowtomasi/2.png",
+          "/dist/assets/proyek/flowtomasi/3.png",
+          "/dist/assets/proyek/flowtomasi/4.png",
+          "/dist/assets/proyek/flowtomasi/5.png",
+        ],
+      },
       {
         type: "web",
         link: {
