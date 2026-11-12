@@ -93,7 +93,7 @@ const main = {
         ],
       },
       {
-        tahun: "2025 - 2026",
+        tahun: "2026 - 2027",
         link: "https://www.citilink.co.id",
         title: "PT Citilink Indonesia (HCIS Developer)",
         desc: "Sebagai HCIS Developer di PT Citilink Indonesia, saya bertanggung jawab dalam pemeliharaan, optimasi, dan pengembangan modul internal Human Capital Information Systems (HCIS), khususnya sistem Timesheet Attendance untuk Station Supervisor di seluruh Indonesia serta Timeshift Management. Selain itu, saya menganalisis kebutuhan teknis stakeholder Human Capital guna menyederhanakan alur kerja operasional, dan mendesain ulang UI/UX aplikasi internal untuk talent management.",
@@ -580,7 +580,7 @@ const main = {
         ],
       },
       {
-        tahun: "2025 - 2026",
+        tahun: "2026 - 2027",
         link: "https://www.citilink.co.id",
         title: "Citilink Indonesia (HCIS Developer)",
         desc: "As an HCIS Developer at Citilink Indonesia, I maintained, optimized, and extended internal Human Capital Information Systems (HCIS) modules, specifically the Timesheet Attendance system for Station Supervisors across Indonesia and Timeshift Management. I analyzed user requirements and resolved technical issues for internal Human Capital stakeholders to streamline operational workflows, and redesigned the UI/UX for internal talent management applications.",
