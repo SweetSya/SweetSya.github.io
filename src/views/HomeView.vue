@@ -3,6 +3,7 @@ import { ref, computed, watch, nextTick } from "vue";
 import AOS from "aos";
 import { ArrowUpRight, Award, Briefcase, Code2 } from "lucide-vue-next";
 import DecryptedText from "@/components/DecryptedText.vue";
+import HeroNetworkCard from "@/components/HeroNetworkCard.vue";
 import MarqueeStrip from "@/components/MarqueeStrip.vue";
 import ServiceRowList from "@/components/ServiceRowList.vue";
 import ProjectCard from "@/components/ProjectCard.vue";
@@ -198,40 +199,12 @@ function bentoSpanClass(index, total) {
             />
           </RouterLink>
 
-          <div
-            class="relative overflow-hidden rounded-[2rem] border border-white/12 bg-surface shadow-[0_24px_60px_rgba(0,0,0,0.45)] md:rounded-[2.75rem]"
-          >
-            <img
-              src="/assets/hero-art.webp"
-              alt="Dark minimalist Mac programming desk setup with code editor and CLI terminal"
-              class="h-[280px] w-full object-cover sm:h-[400px] lg:h-[480px]"
-            />
-            <div
-              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"
-            />
-
-            <!-- Quick-Jump Featured Work Strip -->
-            <div
-              class="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 sm:inset-x-8 sm:bottom-7"
-            >
-              <div class="flex flex-wrap items-center gap-2">
-                <span
-                  class="mr-1 font-mono text-[11px] font-medium uppercase tracking-wider text-lime"
-                >
-                  {{ t("hero.featuredLabel") }}
-                </span>
-                <RouterLink
-                  v-for="item in heroHighlights"
-                  :key="item.slug"
-                  :to="{ name: 'project-detail', params: { slug: item.slug } }"
-                  class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-canvas/85 px-3.5 py-1.5 text-xs font-medium text-ink-light backdrop-blur-md transition-colors hover:border-lime hover:bg-lime hover:text-ink-dark"
-                >
-                  <span>{{ item.title.split("—")[0].trim() }}</span>
-                  <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
-                </RouterLink>
-              </div>
-            </div>
-          </div>
+          <HeroNetworkCard
+            image-src="/assets/hero-art.webp"
+            image-alt="Interactive dark cyan digital network topology visualization"
+            :featured-label="t('hero.featuredLabel')"
+            :highlights="heroHighlights"
+          />
         </div>
       </div>
     </section>
