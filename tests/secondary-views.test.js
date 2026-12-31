@@ -119,14 +119,30 @@ describe("Secondary Views (About, Projects, Detail, Contact)", () => {
     expect(writeText).toHaveBeenCalledWith("herrysans12@gmail.com");
     expect(wrapper.text()).toContain("Email Tersalin!");
 
-    await wrapper.find('input[name="name"]').setValue("Budi");
-    await wrapper.find('input[name="topic"]').setValue("SaaS");
-    await wrapper.find('textarea[name="message"]').setValue("Halo Sultan");
+    await wrapper.find('input[name="name"]').setValue("Budi Santoso");
+    await wrapper.find('input[name="topic"]').setValue("SaaS Platform");
+    await wrapper.find('textarea[name="message"]').setValue("Halo Sultan Herrysan");
     const mailtoHref = wrapper
       .find('[data-testid="mailto-link"]')
       .attributes("href");
     expect(mailtoHref).toContain("mailto:herrysans12@gmail.com");
-    expect(mailtoHref).toContain("Budi");
+    expect(mailtoHref).toContain("Budi%20Santoso");
+    expect(mailtoHref).toContain("SaaS%20Platform");
+    expect(mailtoHref).toContain("Halo%20Sultan%20Herrysan");
+    expect(mailtoHref).not.toContain("+");
+    wrapper.unmount();
+  });
+
+  it("ContactView does not show copied confirmation when Clipboard API is unavailable", async () => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      configurable: true,
+    });
+
+    const wrapper = await mountViewAt(ContactView, "/contact");
+    await wrapper.find('[data-testid="copy-email-btn"]').trigger("click");
+    expect(wrapper.text()).not.toContain("Email Tersalin!");
+    expect(wrapper.text()).toContain("Salin Email");
     wrapper.unmount();
   });
 });

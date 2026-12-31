@@ -14,10 +14,12 @@ const message = ref("");
 let copyTimer = null;
 
 async function copyEmail() {
+  if (!navigator?.clipboard?.writeText) {
+    copied.value = false;
+    return;
+  }
   try {
-    if (navigator?.clipboard?.writeText) {
-      await navigator.clipboard.writeText(profile.email);
-    }
+    await navigator.clipboard.writeText(profile.email);
     copied.value = true;
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => {
@@ -37,11 +39,11 @@ const mailtoHref = computed(() => {
     message.value.trim(),
   ].filter(Boolean);
 
-  const params = new URLSearchParams({
-    subject,
-    body: bodyLines.join("\n\n"),
-  });
-  return `mailto:${profile.email}?${params.toString()}`;
+  const params = [
+    `subject=${encodeURIComponent(subject)}`,
+    `body=${encodeURIComponent(bodyLines.join("\n\n"))}`,
+  ].join("&");
+  return `mailto:${profile.email}?${params}`;
 });
 </script>
 
