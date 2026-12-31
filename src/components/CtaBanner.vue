@@ -1,5 +1,6 @@
 <script setup>
 import { ArrowUpRight, Download } from "lucide-vue-next";
+import DecryptedText from "@/components/DecryptedText.vue";
 import { useLocale } from "@/composables/useLocale.js";
 import { profile } from "@/data/profile.js";
 
@@ -9,11 +10,17 @@ const { t } = useLocale();
 <template>
   <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
     <div
-      class="relative overflow-hidden rounded-[2rem] bg-lime px-6 py-14 text-center text-ink-dark sm:px-12 sm:py-20 md:rounded-[2.75rem]"
+      class="relative overflow-hidden rounded-[2rem] border border-lime/30 bg-surface px-6 py-14 text-center text-ink-light sm:px-12 sm:py-20 md:rounded-[2.75rem]"
     >
-      <!-- Subtle geometric star accents mirroring Das Grüne CTA -->
+      <!-- Subtle cyan ambient rim glow at top -->
       <div
-        class="mb-6 flex items-center justify-center gap-5 text-ink-dark/45"
+        class="pointer-events-none absolute -top-24 left-1/2 h-56 w-[34rem] -translate-x-1/2 rounded-full bg-lime/15 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <!-- Subtle geometric star accents -->
+      <div
+        class="relative mb-6 flex items-center justify-center gap-5 text-lime/65"
         aria-hidden="true"
       >
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -28,17 +35,35 @@ const { t } = useLocale();
       </div>
 
       <h2
-        class="font-display mx-auto max-w-3xl text-2xl font-extrabold uppercase leading-[0.98] sm:text-4xl md:text-5xl lg:text-6xl"
+        class="font-display relative mx-auto max-w-3xl text-2xl font-extrabold uppercase leading-[1.02] sm:text-4xl md:text-5xl lg:text-6xl"
       >
-        {{ t("cta.headingLine1") }}
+        <DecryptedText
+          :text="t('cta.headingLine1')"
+          animate-on="view"
+          effect="scramble"
+          :sequential="true"
+          reveal-direction="start"
+          :speed="36"
+          scramble-color="#61f5e1"
+        />
         <br />
-        {{ t("cta.headingLine2") }}
+        <span class="text-lime">
+          <DecryptedText
+            :text="t('cta.headingLine2')"
+            animate-on="view"
+            effect="scramble"
+            :sequential="true"
+            reveal-direction="start"
+            :speed="40"
+            scramble-color="#f5f5f5"
+          />
+        </span>
       </h2>
 
-      <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+      <div class="relative mt-9 flex flex-wrap items-center justify-center gap-3.5">
         <RouterLink
           to="/contact"
-          class="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink-dark px-7 py-3 text-sm font-semibold uppercase tracking-wide text-lime transition-transform duration-200 hover:-translate-y-0.5 hover:bg-ink-dark/90"
+          class="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-7 py-3 text-sm font-semibold uppercase tracking-wide text-ink-dark transition-transform duration-200 hover:-translate-y-0.5 hover:bg-lime-bright"
         >
           <span>{{ t("cta.talkNow") }}</span>
           <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
@@ -48,7 +73,7 @@ const { t } = useLocale();
           :href="profile.cvUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-12 items-center gap-2 rounded-full border border-ink-dark/60 px-7 py-3 text-sm font-semibold uppercase tracking-wide text-ink-dark transition-colors duration-200 hover:bg-ink-dark hover:text-lime"
+          class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-7 py-3 text-sm font-semibold uppercase tracking-wide text-ink-light transition-colors duration-200 hover:border-lime hover:text-lime"
         >
           <Download class="h-4 w-4" aria-hidden="true" />
           <span>{{ t("cta.downloadCv") }}</span>

@@ -3,6 +3,7 @@ import { ref, computed, onMounted, onUnmounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Award, Briefcase, Code2 } from "lucide-vue-next";
+import DecryptedText from "@/components/DecryptedText.vue";
 import MarqueeStrip from "@/components/MarqueeStrip.vue";
 import ServiceRowList from "@/components/ServiceRowList.vue";
 import ProjectCard from "@/components/ProjectCard.vue";
@@ -92,25 +93,35 @@ onUnmounted(() => {
 
 <template>
   <div ref="rootEl">
-    <!-- 1. ACID-LIME HERO -->
+    <!-- 1. WHITE-ON-BLACK HERO WITH CYAN ACCENTS & DECRYPTED TEXT -->
     <section
-      class="overflow-x-clip bg-lime pt-24 pb-14 text-ink-dark sm:pt-28 sm:pb-20"
+      class="relative overflow-x-clip bg-canvas pt-24 pb-14 text-ink-light sm:pt-28 sm:pb-20"
     >
       <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <!-- Giant 2-Line Display Headline + Inline Visual Pill -->
         <div class="hero-reveal">
           <div class="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
             <h1
-              class="font-display text-[2.15rem] font-extrabold uppercase leading-[0.94] tracking-[-0.035em] sm:text-5xl md:text-6xl lg:text-[3.85rem] xl:text-[4.45rem]"
+              class="font-display text-[1.85rem] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] text-ink-light sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.6rem]"
             >
-              {{ t("hero.line1") }}
+              <DecryptedText
+                :text="t('hero.line1')"
+                animate-on="inViewHover"
+                effect="scramble"
+                :sequential="true"
+                reveal-direction="start"
+                :speed="45"
+                :max-iterations="10"
+                :hover-radius="100"
+                scramble-color="#61f5e1"
+              />
             </h1>
 
-            <!-- Inline Editorial Pill mirroring Das Grüne Hero -->
+            <!-- Inline Editorial Pill -->
             <RouterLink
               to="/projects"
               :aria-label="t('hero.exploreProjects')"
-              class="group relative hidden h-14 w-44 shrink-0 items-center overflow-hidden rounded-full border-2 border-ink-dark bg-canvas lg:inline-flex lg:h-[4.25rem] lg:w-56"
+              class="group relative hidden h-14 w-44 shrink-0 items-center overflow-hidden rounded-full border border-white/25 bg-surface lg:inline-flex lg:h-[4.25rem] lg:w-56"
             >
               <img
                 src="/assets/hero-art.webp"
@@ -127,27 +138,55 @@ onUnmounted(() => {
           </div>
 
           <div
-            class="mt-2 grid grid-cols-1 items-end gap-5 lg:grid-cols-12 lg:gap-8"
+            class="mt-2 grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-8"
           >
             <p
-              class="font-display text-[2.15rem] font-extrabold uppercase leading-[0.94] tracking-[-0.035em] sm:text-5xl md:text-6xl lg:col-span-8 lg:text-[3.85rem] xl:text-[4.45rem]"
+              class="font-display text-[1.85rem] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] text-ink-light sm:text-5xl md:text-6xl lg:col-span-7 lg:text-[4rem] xl:text-[4.6rem]"
             >
-              {{ t("hero.line2") }}
+              <DecryptedText
+                :text="t('hero.line2')"
+                parent-class-name="!inline"
+                animate-on="inViewHover"
+                effect="scramble"
+                :sequential="true"
+                reveal-direction="start"
+                :speed="45"
+                :max-iterations="10"
+                :hover-radius="100"
+                scramble-color="#61f5e1"
+              /><span class="text-lime">.</span>
             </p>
             <p
-              class="max-w-sm text-sm leading-relaxed text-ink-dark/80 sm:text-base lg:col-span-4 lg:justify-self-end"
+              class="max-w-md text-sm leading-relaxed text-ink-muted sm:text-base lg:col-span-5 lg:justify-self-end"
             >
-              {{ t("hero.intro") }}
+              {{ t("hero.introLead")
+              }}<span
+                data-testid="hero-name-highlight"
+                class="font-semibold text-lime"
+                ><DecryptedText
+                  :text="t('hero.introName')"
+                  animate-on="inViewHover"
+                  effect="scramble"
+                  :sequential="true"
+                  reveal-direction="start"
+                  :speed="35"
+                  :hover-radius="80"
+                  scramble-color="#f5f5f5"
+              /></span>{{ t("hero.introMid")
+              }}<strong class="font-semibold text-ink-light">{{
+                t("hero.introRole")
+              }}</strong
+              >{{ t("hero.introTail") }}
             </p>
           </div>
         </div>
 
         <!-- Credential Pills + Hairline Rule -->
         <div
-          class="hero-reveal mt-8 flex flex-wrap items-center gap-2.5 border-t border-ink-dark/20 pt-5"
+          class="hero-reveal mt-8 flex flex-wrap items-center gap-2.5 border-t border-white/12 pt-5"
         >
           <span
-            class="inline-flex items-center gap-1.5 rounded-full border border-ink-dark/45 px-4 py-1.5 font-mono text-xs font-medium text-ink-dark"
+            class="inline-flex items-center gap-1.5 rounded-full border border-lime/45 bg-lime/10 px-4 py-1.5 font-mono text-xs font-semibold text-lime"
           >
             <Code2 class="h-3.5 w-3.5" aria-hidden="true" />
             <span>{{ t("hero.badgeRole") }}</span>
@@ -157,28 +196,28 @@ onUnmounted(() => {
             href="https://cepatjadiweb.id/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-ink-dark/45 px-4 py-1.5 font-mono text-xs font-medium text-ink-dark transition-colors hover:bg-ink-dark hover:text-lime"
+            class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-surface/80 px-4 py-1.5 font-mono text-xs font-medium text-ink-light transition-colors hover:border-lime hover:text-lime"
           >
-            <Briefcase class="h-3.5 w-3.5" aria-hidden="true" />
+            <Briefcase class="h-3.5 w-3.5 text-lime" aria-hidden="true" />
             <span>{{ t("hero.badgeFounder") }}</span>
           </a>
 
           <RouterLink
             to="/about"
-            class="inline-flex items-center gap-1.5 rounded-full border border-ink-dark/45 px-4 py-1.5 font-mono text-xs font-medium text-ink-dark transition-colors hover:bg-ink-dark hover:text-lime"
+            class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-surface/80 px-4 py-1.5 font-mono text-xs font-medium text-ink-light transition-colors hover:border-lime hover:text-lime"
           >
-            <Award class="h-3.5 w-3.5" aria-hidden="true" />
+            <Award class="h-3.5 w-3.5 text-lime" aria-hidden="true" />
             <span>{{ t("hero.badgePatent") }}</span>
           </RouterLink>
         </div>
 
         <!-- Centerpiece Rounded Artwork Card + Oversized Corner Arrow CTA -->
         <div class="hero-reveal relative mt-10">
-          <!-- Signature Circular Dark Arrow Button Overlapping Top-Right -->
+          <!-- Signature Circular Arrow Button Overlapping Top-Right -->
           <RouterLink
             to="/projects"
             :aria-label="t('hero.exploreProjects')"
-            class="group absolute -top-7 right-6 z-20 inline-flex h-20 w-20 items-center justify-center rounded-full bg-canvas text-lime ring-8 ring-lime transition-transform duration-300 hover:scale-105 sm:right-10 sm:h-24 sm:w-24"
+            class="group absolute -top-7 right-6 z-20 inline-flex h-20 w-20 items-center justify-center rounded-full border-2 border-lime bg-canvas text-lime ring-8 ring-canvas transition-all duration-300 hover:scale-105 hover:bg-lime hover:text-ink-dark sm:right-10 sm:h-24 sm:w-24"
           >
             <ArrowUpRight
               class="h-9 w-9 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-11 sm:w-11"
@@ -187,7 +226,7 @@ onUnmounted(() => {
           </RouterLink>
 
           <div
-            class="relative overflow-hidden rounded-[2rem] bg-canvas shadow-[0_24px_60px_rgba(0,0,0,0.22)] md:rounded-[2.75rem]"
+            class="relative overflow-hidden rounded-[2rem] border border-white/12 bg-surface shadow-[0_24px_60px_rgba(0,0,0,0.45)] md:rounded-[2.75rem]"
           >
             <img
               src="/assets/hero-art.webp"
@@ -212,7 +251,7 @@ onUnmounted(() => {
                   v-for="item in heroHighlights"
                   :key="item.slug"
                   :to="{ name: 'project-detail', params: { slug: item.slug } }"
-                  class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-canvas/80 px-3.5 py-1.5 text-xs font-medium text-ink-light backdrop-blur-md transition-colors hover:border-lime hover:bg-lime hover:text-ink-dark"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-canvas/85 px-3.5 py-1.5 text-xs font-medium text-ink-light backdrop-blur-md transition-colors hover:border-lime hover:bg-lime hover:text-ink-dark"
                 >
                   <span>{{ item.title.split("—")[0].trim() }}</span>
                   <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
@@ -239,7 +278,17 @@ onUnmounted(() => {
           <h2
             class="font-display text-2xl font-extrabold uppercase tracking-tight text-ink-light sm:text-4xl lg:text-5xl"
           >
-            {{ t("services.heading") }}<span class="text-lime">.</span>
+            <DecryptedText
+              :text="t('services.heading')"
+              parent-class-name="!inline"
+              animate-on="inViewHover"
+              effect="scramble"
+              :sequential="true"
+              reveal-direction="start"
+              :speed="36"
+              :hover-radius="90"
+              scramble-color="#61f5e1"
+            /><span class="text-lime">.</span>
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
             {{ t("services.subtitle") }}
@@ -285,8 +334,9 @@ onUnmounted(() => {
             />
           </span>
           <span>{{ t("statement.part2") }}</span>
+          {{ " " }}
           <br class="hidden sm:inline" />
-          <span class="sm:ml-0 ml-1.5">{{ t("statement.part3") }}</span>
+          <span>{{ t("statement.part3") }}</span>
           <span
             class="mx-2 inline-flex h-8 w-12 items-center justify-center rounded-full bg-lime align-middle text-ink-dark sm:h-11 sm:w-16"
             aria-hidden="true"
@@ -294,8 +344,9 @@ onUnmounted(() => {
             <ArrowUpRight class="h-5 w-5 sm:h-6 sm:w-6" />
           </span>
           <span>{{ t("statement.part4") }}</span>
+          {{ " " }}
           <br class="hidden sm:inline" />
-          <span class="sm:ml-0 ml-1.5">{{ t("statement.part5") }}</span>
+          <span>{{ t("statement.part5") }}</span>
           <span
             class="mx-2 inline-block h-7 w-16 overflow-hidden rounded-full border border-lime/50 align-middle sm:h-10 sm:w-24"
             aria-hidden="true"
@@ -323,7 +374,17 @@ onUnmounted(() => {
           <h2
             class="font-display text-2xl font-extrabold uppercase tracking-tight text-ink-light sm:text-4xl lg:text-5xl"
           >
-            {{ t("bestProjects.heading") }}<span class="text-lime">.</span>
+            <DecryptedText
+              :text="t('bestProjects.heading')"
+              parent-class-name="!inline"
+              animate-on="inViewHover"
+              effect="scramble"
+              :sequential="true"
+              reveal-direction="start"
+              :speed="36"
+              :hover-radius="90"
+              scramble-color="#61f5e1"
+            /><span class="text-lime">.</span>
           </h2>
         </div>
         <p class="max-w-md text-sm leading-relaxed text-ink-muted sm:text-base">
@@ -373,7 +434,7 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- 6. ACID-LIME CTA BANNER -->
+    <!-- 6. CTA BANNER -->
     <CtaBanner />
   </div>
 </template>

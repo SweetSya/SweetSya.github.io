@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, onMounted, onUnmounted } from "vue";
+import { ref, computed, watch } from "vue";
 import { useRoute } from "vue-router";
 import { Menu, X, ArrowUpRight } from "lucide-vue-next";
 import { useLocale } from "@/composables/useLocale.js";
@@ -8,12 +8,7 @@ import { profile } from "@/data/profile.js";
 const route = useRoute();
 const { locale, toggleLocale, t } = useLocale();
 
-const isScrolled = ref(false);
 const mobileOpen = ref(false);
-
-const isLimeTheme = computed(
-  () => route.name === "home" && !isScrolled.value && !mobileOpen.value,
-);
 
 const navItems = computed(() => [
   { to: "/about", label: t("nav.about"), name: "about" },
@@ -21,36 +16,18 @@ const navItems = computed(() => [
   { to: "/contact", label: t("nav.contact"), name: "contact" },
 ]);
 
-function handleScroll() {
-  isScrolled.value = window.scrollY > 24;
-}
-
 watch(
   () => route.fullPath,
   () => {
     mobileOpen.value = false;
   },
 );
-
-onMounted(() => {
-  handleScroll();
-  window.addEventListener("scroll", handleScroll, { passive: true });
-});
-
-onUnmounted(() => {
-  window.removeEventListener("scroll", handleScroll);
-});
 </script>
 
 <template>
   <header
-    :data-theme="isLimeTheme ? 'lime' : 'dark'"
-    class="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
-    :class="
-      isLimeTheme
-        ? 'bg-lime/95 text-ink-dark backdrop-blur-sm border-b border-ink-dark/10'
-        : 'bg-canvas/90 text-ink-light backdrop-blur-md border-b border-white/10'
-    "
+    data-theme="dark"
+    class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-canvas/90 text-ink-light backdrop-blur-md transition-colors duration-300"
   >
     <div
       class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12"
@@ -58,10 +35,9 @@ onUnmounted(() => {
       <!-- Brand -->
       <RouterLink
         to="/"
-        class="font-display text-xl font-extrabold tracking-tight transition-opacity hover:opacity-80"
-        :class="isLimeTheme ? 'text-ink-dark' : 'text-lime'"
+        class="font-display text-xl font-extrabold tracking-tight text-ink-light transition-colors hover:text-lime"
       >
-        {{ profile.brand }}
+        Sweet<span class="text-lime">Sya</span>
       </RouterLink>
 
       <!-- Desktop Nav -->
@@ -70,12 +46,12 @@ onUnmounted(() => {
           v-for="item in navItems"
           :key="item.to"
           :to="item.to"
-          class="text-sm font-medium transition-opacity hover:opacity-100"
+          class="text-sm font-medium transition-colors hover:text-lime"
           :class="[
             route.name === item.name ||
             (item.name === 'projects' && route.name === 'project-detail')
-              ? 'opacity-100 underline underline-offset-8 decoration-2'
-              : 'opacity-75',
+              ? 'text-lime underline underline-offset-8 decoration-2'
+              : 'text-ink-light/75',
           ]"
         >
           {{ item.label }}
@@ -88,12 +64,7 @@ onUnmounted(() => {
           :href="profile.cvUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 font-mono text-xs font-medium transition-colors"
-          :class="
-            isLimeTheme
-              ? 'border-ink-dark/35 text-ink-dark hover:bg-ink-dark hover:text-lime'
-              : 'border-white/20 text-ink-light hover:border-lime hover:text-lime'
-          "
+          class="inline-flex items-center gap-1 rounded-full border border-white/20 px-3.5 py-1.5 font-mono text-xs font-medium text-ink-light transition-colors hover:border-lime hover:text-lime"
         >
           <span>{{ t("nav.cv") }}</span>
           <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
@@ -103,12 +74,7 @@ onUnmounted(() => {
           type="button"
           data-testid="lang-toggle"
           :aria-label="`Switch language, current ${locale.toUpperCase()}`"
-          class="inline-flex cursor-pointer items-center rounded-full border px-3 py-1.5 font-mono text-xs font-semibold uppercase transition-colors"
-          :class="
-            isLimeTheme
-              ? 'border-ink-dark bg-ink-dark text-lime hover:bg-ink-dark/85'
-              : 'border-lime/40 bg-lime/10 text-lime hover:bg-lime hover:text-ink-dark'
-          "
+          class="inline-flex cursor-pointer items-center rounded-full border border-lime/40 bg-lime/10 px-3 py-1.5 font-mono text-xs font-semibold uppercase text-lime transition-colors hover:bg-lime hover:text-ink-dark"
           @click="toggleLocale"
         >
           {{ locale.toUpperCase() }}
@@ -121,12 +87,7 @@ onUnmounted(() => {
           type="button"
           data-testid="lang-toggle-mobile"
           :aria-label="`Switch language, current ${locale.toUpperCase()}`"
-          class="inline-flex h-10 cursor-pointer items-center rounded-full border px-3 font-mono text-xs font-semibold uppercase transition-colors"
-          :class="
-            isLimeTheme
-              ? 'border-ink-dark bg-ink-dark text-lime'
-              : 'border-lime/40 bg-lime/10 text-lime'
-          "
+          class="inline-flex h-10 cursor-pointer items-center rounded-full border border-lime/40 bg-lime/10 px-3 font-mono text-xs font-semibold uppercase text-lime transition-colors"
           @click="toggleLocale"
         >
           {{ locale.toUpperCase() }}
@@ -134,12 +95,7 @@ onUnmounted(() => {
 
         <button
           type="button"
-          class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors"
-          :class="
-            isLimeTheme
-              ? 'border-ink-dark/30 text-ink-dark'
-              : 'border-white/20 text-ink-light'
-          "
+          class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-ink-light transition-colors hover:border-lime hover:text-lime"
           :aria-expanded="mobileOpen"
           :aria-label="mobileOpen ? t('nav.closeMenu') : t('nav.menu')"
           @click="mobileOpen = !mobileOpen"

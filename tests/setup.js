@@ -41,3 +41,8 @@ if (
     });
   }
 }
+
+// Prevent jsdom "Not implemented: HTMLCanvasElement.prototype.getContext" noise from DecryptedText font measurement
+if (typeof HTMLCanvasElement !== "undefined") {
+  HTMLCanvasElement.prototype.getContext = () => null;
+}

@@ -10,10 +10,14 @@ export const i18n = {
       closeMenu: "Tutup menu navigasi",
     },
     hero: {
-      line1: "SULTAN",
-      line2: "HERRYSAN",
-      intro:
-        "Full Stack Engineer & Founder CepatJadiWeb.id. Merancang platform web skalabel, SaaS multi-server, aplikasi realtime, dan otomasi AI dari ide hingga produksi.",
+      line1: "MEMBANGUN",
+      line2: "SOLUSI DIGITAL",
+      introLead: "Saya ",
+      introName: "Sultan Hakim Herrysan",
+      introMid: " (Herry) — ",
+      introRole: "Full Stack Engineer",
+      introTail:
+        " & Founder CepatJadiWeb.id. Merancang platform web skalabel, SaaS multi-server, aplikasi realtime, dan otomasi AI yang berdampak nyata.",
       badgeRole: "Full Stack Engineer",
       badgeFounder: "Founder @ CepatJadiWeb.id",
       badgePatent: "Hak Cipta EC002026004069",
@@ -172,10 +176,14 @@ export const i18n = {
       closeMenu: "Close navigation menu",
     },
     hero: {
-      line1: "SULTAN",
-      line2: "HERRYSAN",
-      intro:
-        "Full Stack Engineer & Founder of CepatJadiWeb.id. Architecting scalable web platforms, multi-server SaaS, realtime mobile apps, and AI workflow automation.",
+      line1: "BUILDING",
+      line2: "DIGITAL SYSTEMS",
+      introLead: "I'm ",
+      introName: "Sultan Hakim Herrysan",
+      introMid: " (Herry) — ",
+      introRole: "Full Stack Engineer",
+      introTail:
+        " & Founder of CepatJadiWeb.id. Architecting scalable web platforms, multi-server SaaS, realtime mobile apps, and AI workflow automation.",
       badgeRole: "Full Stack Engineer",
       badgeFounder: "Founder @ CepatJadiWeb.id",
       badgePatent: "IP Patent EC002026004069",

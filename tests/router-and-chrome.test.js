@@ -28,9 +28,9 @@ describe("Router & Global Chrome", () => {
     Object.defineProperty(window, "scrollY", { value: 0, writable: true });
   });
 
-  it("renders AppNavbar in lime mode on '/' at top, and dark mode when landing directly on '/about' or '/projects/cepatjadiweb'", async () => {
+  it("renders AppNavbar in dark mode across '/', '/about', and '/projects/cepatjadiweb'", async () => {
     const home = await mountAppAt("/");
-    expect(home.wrapper.find("header").attributes("data-theme")).toBe("lime");
+    expect(home.wrapper.find("header").attributes("data-theme")).toBe("dark");
     home.wrapper.unmount();
 
     const about = await mountAppAt("/about");
