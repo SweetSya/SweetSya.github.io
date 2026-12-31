@@ -124,7 +124,7 @@ export const i18n = {
         "Slug proyek yang kamu cari tidak tersedia atau sudah dipindahkan.",
     },
     contact: {
-      title: "MARI BERKOLABORASI",
+      title: "MARI DISKUSI",
       subtitle:
         "Terbuka untuk diskusi proyek web/SaaS, kolaborasi teknis, maupun kebutuhan website terima beres lewat CepatJadiWeb.id.",
       availability: "Tersedia untuk proyek & kolaborasi",

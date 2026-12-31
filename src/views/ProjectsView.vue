@@ -45,7 +45,7 @@ function countFor(categoryId) {
       >
         <div class="max-w-2xl">
           <h1
-            class="font-display text-4xl font-extrabold uppercase leading-[0.95] text-ink-light sm:text-6xl lg:text-7xl"
+            class="font-display text-[2rem] font-extrabold uppercase leading-[0.98] text-ink-light sm:text-5xl lg:text-6xl"
           >
             {{ t("projectsPage.title") }}<span class="text-lime">.</span>
           </h1>

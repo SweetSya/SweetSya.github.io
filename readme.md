@@ -1,61 +1,55 @@
-# 💼 SweetSya.github.io – Portfolio v1
+# SweetSya.github.io — Portfolio v2
 
-This repository contains **v1 of my personal portfolio**, a single-page website built using **vanilla JavaScript** and **Tailwind CSS**. It showcases who I am, what I do, and some of the projects I've worked on.
+Personal portfolio website for **Sultan Hakim Herrysan (`SweetSya`)** — Full Stack Engineer & Founder of [CepatJadiWeb.id](https://cepatjadiweb.id/).
 
-> 🌐 **Live Demo:** [https://sweetsya.github.io](https://sweetsya.github.io)
+> **Live Site:** [https://sweetsya.github.io](https://sweetsya.github.io)
 
----
+## Tech Stack
 
-## 🧰 Tech Stack
+- **Vue 3** (`<script setup>`) & **Vue Router 4** (multi-page SPA with `createWebHistory`)
+- **Vite 6** + automatic `dist/404.html` SPA fallback for GitHub Pages
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **GSAP** (`ScrollTrigger` entrance animations respecting `prefers-reduced-motion`)
+- **Lucide Icons** (`lucide-vue-next`)
+- **Vitest** + `@vue/test-utils` (`jsdom`)
 
-- **HTML5**
-- **Tailwind CSS** – for utility-first styling
-- **Vanilla JavaScript** – for dynamic behavior
+## Pages & Features
 
----
+- `/` — **Home**: Acid Lime & Deep Charcoal editorial hero, kinetic marquee, interactive capabilities showcase, statement block, filterable bento projects grid, and CTA banner.
+- `/about` — **About & Experience**: Personal narrative, reverse-chronological work timeline, education, Kemenkumham RI Copyright Patent (`EC002026004069`), and categorized tech stack.
+- `/projects` — **All Projects**: Filterable archive of 13 `.webp`-optimized projects synced with URL query `?category=...`.
+- `/projects/:slug` — **Project Detail**: Architecture highlights, native Vue gallery + keyboard/touch fullscreen lightbox, and Prev/Next navigation.
+- `/contact` — **Contact / Let's Talk**: One-click email copy, social directory, CV download, and `mailto:` quick message composer.
+- **Bilingual (`ID` / `EN`)**: Reactive language switcher persisted in `localStorage`.
 
-## ✨ Inspiration
-
-This portfolio was inspired by [Brittany Chiang's](https://brittanychiang.com/) minimalist and elegant design approach. Her site helped me think more clearly about structure, layout, and visual balance — all using simple tools.
-
----
-
-## 📁 Folder Structure
+## Development Commands
 
 ```bash
-├── 📄 index.html # Single-page portfolio layout
-├── 📄 README.md
-├── 📄 .gitignore
-├── 📄 tailwind.config.js #Tailwind config
-├── 📁 dist/
-    ├── 📄 style.css # Tailwind-generated CSS
-    ├── 📄 script.js # JavaScript logic
-    ├── 📄 data.js # All the dynamic data for UI
-    ├── 📁 assets/ # Images, icons, etc.
+# Install dependencies
+npm install
+
+# Run local dev server
+npm run dev
+
+# Run automated test suite
+npm test
+
+# Production build (emits dist/index.html + dist/404.html)
+npm run build
+
+# Preview production build locally
+npm run preview
 ```
 
-All files used for the website are stored in the `dist/` folder.
+## Deployment
 
----
+Automated deployment to GitHub Pages is configured in [.github/workflows/deploy.yml](.github/workflows/deploy.yml). Every push to `master` or `main` runs `npm test` and `npm run build`, verifies `dist/404.html`, and deploys `./dist` to GitHub Pages.
 
-## 📌 Features
+> **GitHub Repo Setting:** Under *Settings → Pages → Build and deployment*, set Source to **GitHub Actions**.
 
-- Simple, responsive one-page layout
-- Built without any frameworks
-- Clean UI with smooth section navigation
-- Fully responsive across devices
+## Contact
 
----
-
-## 📬 Contact Me
-
-Feel free to reach out:
-
-- 📧 Email: herrysans12@gmail.com
-- 💼 LinkedIn: [Sultan Herrysan](https://www.linkedin.com/in/sultan-herrysan-706b47176/)
-
----
-
-## 📝 License
-
-This project is open source and available under the [MIT License](LICENSE).
+- Email: `herrysans12@gmail.com`
+- LinkedIn: [Sultan Herrysan](https://www.linkedin.com/in/sultan-herrysan-706b47176/)
+- GitHub: [@SweetSya](https://github.com/SweetSya)
+- Venture: [CepatJadiWeb.id](https://cepatjadiweb.id/)

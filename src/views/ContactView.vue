@@ -59,7 +59,7 @@ const mailtoHref = computed(() => {
           </div>
 
           <h1
-            class="font-display mt-5 text-4xl font-extrabold uppercase leading-[0.95] text-ink-light sm:text-6xl"
+            class="font-display mt-5 text-3xl font-extrabold uppercase leading-[0.98] text-ink-light sm:text-5xl xl:text-[3.5rem]"
           >
             {{ t("contact.title") }}<span class="text-lime">.</span>
           </h1>

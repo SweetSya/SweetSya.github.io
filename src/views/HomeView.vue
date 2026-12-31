@@ -59,24 +59,22 @@ onMounted(() => {
 
   gsapCtx = gsap.context(() => {
     gsap.from(".hero-reveal", {
-      y: 20,
-      opacity: 0,
-      duration: 0.65,
-      stagger: 0.08,
+      y: 14,
+      duration: 0.5,
+      stagger: 0.06,
       ease: "power3.out",
-      clearProps: "transform,opacity",
+      clearProps: "transform",
     });
 
     gsap.utils.toArray(".section-reveal").forEach((el) => {
       gsap.from(el, {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
+        y: 20,
+        duration: 0.55,
         ease: "power3.out",
-        clearProps: "transform,opacity",
+        clearProps: "transform",
         scrollTrigger: {
           trigger: el,
-          start: "top 86%",
+          start: "top 88%",
           once: true,
         },
       });
@@ -95,13 +93,15 @@ onUnmounted(() => {
 <template>
   <div ref="rootEl">
     <!-- 1. ACID-LIME HERO -->
-    <section class="bg-lime pt-24 pb-14 text-ink-dark sm:pt-28 sm:pb-20">
+    <section
+      class="overflow-x-clip bg-lime pt-24 pb-14 text-ink-dark sm:pt-28 sm:pb-20"
+    >
       <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <!-- Giant 2-Line Display Headline + Inline Visual Pill -->
         <div class="hero-reveal">
-          <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
             <h1
-              class="font-display text-5xl font-extrabold uppercase leading-[0.94] tracking-[-0.035em] sm:text-7xl lg:text-[5.5rem]"
+              class="font-display text-[1.75rem] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-5xl md:text-6xl lg:text-[3.9rem] xl:text-[4.5rem]"
             >
               {{ t("hero.line1") }}
             </h1>
@@ -110,7 +110,7 @@ onUnmounted(() => {
             <RouterLink
               to="/projects"
               :aria-label="t('hero.exploreProjects')"
-              class="group relative hidden h-14 w-44 items-center overflow-hidden rounded-full border-2 border-ink-dark bg-canvas sm:inline-flex lg:h-[4.5rem] lg:w-56"
+              class="group relative hidden h-14 w-44 shrink-0 items-center overflow-hidden rounded-full border-2 border-ink-dark bg-canvas lg:inline-flex lg:h-[4.25rem] lg:w-56"
             >
               <img
                 src="/assets/hero-art.webp"
@@ -127,10 +127,10 @@ onUnmounted(() => {
           </div>
 
           <div
-            class="mt-2 grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-8"
+            class="mt-2 grid grid-cols-1 items-end gap-5 lg:grid-cols-12 lg:gap-8"
           >
             <p
-              class="font-display text-5xl font-extrabold uppercase leading-[0.94] tracking-[-0.035em] sm:text-7xl lg:col-span-7 lg:text-[5.5rem]"
+              class="font-display text-[1.75rem] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-5xl md:text-6xl lg:col-span-7 lg:text-[3.9rem] xl:text-[4.5rem]"
             >
               {{ t("hero.line2") }}
             </p>
@@ -237,7 +237,7 @@ onUnmounted(() => {
       >
         <div class="max-w-xl">
           <h2
-            class="font-display text-4xl font-extrabold uppercase tracking-tight text-ink-light sm:text-5xl"
+            class="font-display text-2xl font-extrabold uppercase tracking-tight text-ink-light sm:text-4xl lg:text-5xl"
           >
             {{ t("services.heading") }}<span class="text-lime">.</span>
           </h2>
@@ -321,7 +321,7 @@ onUnmounted(() => {
       >
         <div>
           <h2
-            class="font-display text-4xl font-extrabold uppercase tracking-tight text-ink-light sm:text-5xl"
+            class="font-display text-2xl font-extrabold uppercase tracking-tight text-ink-light sm:text-4xl lg:text-5xl"
           >
             {{ t("bestProjects.heading") }}<span class="text-lime">.</span>
           </h2>

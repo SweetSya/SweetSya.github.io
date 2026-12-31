@@ -28,7 +28,7 @@ const { t } = useLocale();
       </div>
 
       <h2
-        class="font-display mx-auto max-w-3xl text-4xl font-extrabold uppercase leading-[0.95] sm:text-5xl md:text-6xl"
+        class="font-display mx-auto max-w-3xl text-2xl font-extrabold uppercase leading-[0.98] sm:text-4xl md:text-5xl lg:text-6xl"
       >
         {{ t("cta.headingLine1") }}
         <br />

@@ -16,7 +16,7 @@ const { t, pick } = useLocale();
       <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-8">
           <h1
-            class="font-display text-4xl font-extrabold uppercase leading-[0.95] text-ink-light sm:text-6xl lg:text-7xl"
+            class="font-display text-[1.65rem] font-extrabold uppercase leading-[0.98] text-ink-light sm:text-5xl lg:text-6xl"
           >
             {{ t("about.title") }}<span class="text-lime">.</span>
           </h1>
@@ -100,7 +100,7 @@ const { t, pick } = useLocale();
     >
       <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <h2
-          class="font-display text-3xl font-extrabold uppercase text-ink-light sm:text-5xl"
+          class="font-display text-2xl font-extrabold uppercase text-ink-light sm:text-4xl lg:text-5xl"
         >
           {{ t("about.experienceHeading") }}<span class="text-lime">.</span>
         </h2>
@@ -185,7 +185,7 @@ const { t, pick } = useLocale();
     <!-- Education & Honors (Patent EC002026004069) -->
     <section class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
       <h2
-        class="font-display text-3xl font-extrabold uppercase text-ink-light sm:text-5xl"
+        class="font-display text-2xl font-extrabold uppercase text-ink-light sm:text-4xl lg:text-5xl"
       >
         {{ t("about.educationHeading") }}<span class="text-lime">.</span>
       </h2>
@@ -264,7 +264,7 @@ const { t, pick } = useLocale();
     >
       <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <h2
-          class="font-display text-3xl font-extrabold uppercase text-ink-light sm:text-5xl"
+          class="font-display text-2xl font-extrabold uppercase text-ink-light sm:text-4xl lg:text-5xl"
         >
           {{ t("about.skillsHeading") }}<span class="text-lime">.</span>
         </h2>
