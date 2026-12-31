@@ -114,8 +114,7 @@ export const i18n = {
       backToProjects: "Kembali ke Semua Proyek",
       visitLive: "Kunjungi Website",
       viewGithub: "Lihat di GitHub",
-      privateNote:
-        "Proyek internal / dalam pengembangan — tautan publik sengaja disembunyikan.",
+      privateNote: "Proyek internal / dalam pengembangan",
       overview: "Ringkasan & Konteks",
       highlights: "Arsitektur & Fitur Kunci",
       techStack: "Teknologi Utama",
@@ -280,8 +279,7 @@ export const i18n = {
       backToProjects: "Back to All Projects",
       visitLive: "Visit Live Site",
       viewGithub: "View on GitHub",
-      privateNote:
-        "Internal / in-progress project — live link is intentionally hidden.",
+      privateNote: "Internal / in-progress project",
       overview: "Overview & Context",
       highlights: "Architecture & Key Highlights",
       techStack: "Core Technologies",

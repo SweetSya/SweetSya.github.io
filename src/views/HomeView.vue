@@ -230,7 +230,7 @@ onUnmounted(() => {
           >
             <img
               src="/assets/hero-art.webp"
-              alt="Abstract 3D sculptural engineering centerpiece for Sultan Herrysan portfolio"
+              alt="Dark minimalist Mac programming desk setup with code editor and CLI terminal"
               class="h-[280px] w-full object-cover sm:h-[400px] lg:h-[480px]"
             />
             <div
