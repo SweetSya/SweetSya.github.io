@@ -1,2 +1,6 @@
 node_modules
+dist/
 dist/assets/high-quality
+/knowledge/
+.superpowers/
+.DS_Store
