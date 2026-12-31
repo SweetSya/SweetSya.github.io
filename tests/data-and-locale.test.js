@@ -62,15 +62,14 @@ describe("Portfolio v2 Data Integrity & Privacy", () => {
     }
   });
 
-  it("ensures every skill icon path resolves to an existing file in public/", () => {
+  it("ensures every skill item defines an icon path that resolves to an existing file in public/", () => {
     for (const cat of skillCategories) {
       for (const item of cat.items) {
-        if (item.icon) {
-          const abs = resolve(PUBLIC_DIR, item.icon.replace(/^\//, ""));
-          expect(existsSync(abs), `Missing skill icon: ${item.icon}`).toBe(
-            true,
-          );
-        }
+        expect(item.icon, `Missing icon property on skill: ${item.name}`).toBeTruthy();
+        const abs = resolve(PUBLIC_DIR, item.icon.replace(/^\//, ""));
+        expect(existsSync(abs), `Missing skill icon file: ${item.icon}`).toBe(
+          true,
+        );
       }
     }
   });
