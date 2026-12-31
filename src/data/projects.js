@@ -352,7 +352,7 @@ export const projects = [
   {
     slug: "attendance-app",
     title: "Attendance App — Face Recognition & Geofencing",
-    category: "ai",
+    category: "web",
     featured: false,
     year: "2024 – 2025",
     status: { id: "Berhak Cipta RI", en: "Patented (RI)" },

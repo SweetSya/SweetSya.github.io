@@ -25,6 +25,8 @@ function resolveText(value) {
       :key="service.id"
       data-testid="service-row"
       :data-active="activeIndex === idx ? 'true' : 'false'"
+      data-aos="fade-up"
+      :data-aos-delay="idx * 80"
       class="group relative overflow-hidden bg-transparent transition-colors duration-300"
       @mouseenter="activeIndex = idx"
       @mouseleave="activeIndex = null"

@@ -1,6 +1,7 @@
 <script setup>
-import { computed } from "vue";
+import { computed, watch, nextTick } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import AOS from "aos";
 import ProjectCard from "@/components/ProjectCard.vue";
 import CtaBanner from "@/components/CtaBanner.vue";
 import { useLocale } from "@/composables/useLocale.js";
@@ -20,6 +21,12 @@ const activeCategory = computed(() => {
 const filteredProjects = computed(() => {
   if (activeCategory.value === "all") return projects;
   return projects.filter((p) => p.category === activeCategory.value);
+});
+
+watch(activeCategory, () => {
+  nextTick(() => {
+    AOS.refreshHard();
+  });
 });
 
 function selectCategory(categoryId) {
@@ -45,22 +52,30 @@ function countFor(categoryId) {
       >
         <div class="max-w-2xl">
           <h1
+            data-aos="fade-right"
             class="font-display text-[2rem] font-extrabold uppercase leading-[0.98] text-ink-light sm:text-5xl lg:text-6xl"
           >
             {{ t("projectsPage.title") }}<span class="text-lime">.</span>
           </h1>
-          <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+          <p
+            data-aos="fade-up"
+            data-aos-delay="80"
+            class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg"
+          >
             {{ t("projectsPage.subtitle") }}
           </p>
         </div>
 
-        <p class="font-mono text-sm text-lime tabular-nums">
+        <p
+          data-aos="fade-left"
+          class="font-mono text-sm text-lime tabular-nums"
+        >
           {{ filteredProjects.length }} {{ t("projectsPage.countSuffix") }}
         </p>
       </div>
 
       <!-- Category Filter Pills -->
-      <div class="mt-8 flex flex-wrap gap-2">
+      <div data-aos="fade-up" class="mt-8 flex flex-wrap gap-2">
         <button
           v-for="cat in projectCategories"
           :key="cat.id"
@@ -75,9 +90,7 @@ function countFor(categoryId) {
           @click="selectCategory(cat.id)"
         >
           <span>{{ pick(cat.label) }}</span>
-          <span
-            class="tabular-nums opacity-75"
-          >
+          <span class="tabular-nums opacity-75">
             ({{ countFor(cat.id) }})
           </span>
         </button>
@@ -89,9 +102,11 @@ function countFor(categoryId) {
         class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
       >
         <div
-          v-for="project in filteredProjects"
+          v-for="(project, idx) in filteredProjects"
           :key="project.slug"
           data-testid="project-grid-item"
+          data-aos="fade-up"
+          :data-aos-delay="(idx % 3) * 70"
           class="flex"
         >
           <ProjectCard :project="project" variant="grid" class="w-full" />

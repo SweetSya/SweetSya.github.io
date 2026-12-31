@@ -54,6 +54,7 @@ const mailtoHref = computed(() => {
         <!-- Left Column: Direct Contact & Email Copy -->
         <div class="lg:col-span-6">
           <div
+            data-aos="fade-down"
             class="inline-flex items-center gap-2 rounded-full border border-lime/40 bg-lime/10 px-4 py-1.5 font-mono text-xs text-lime"
           >
             <span class="h-2 w-2 rounded-full bg-lime" aria-hidden="true" />
@@ -61,16 +62,24 @@ const mailtoHref = computed(() => {
           </div>
 
           <h1
+            data-aos="fade-right"
+            data-aos-delay="60"
             class="font-display mt-5 text-3xl font-extrabold uppercase leading-[0.98] text-ink-light sm:text-5xl xl:text-[3.5rem]"
           >
             {{ t("contact.title") }}<span class="text-lime">.</span>
           </h1>
-          <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          <p
+            data-aos="fade-up"
+            data-aos-delay="110"
+            class="mt-4 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg"
+          >
             {{ t("contact.subtitle") }}
           </p>
 
           <!-- Email Highlight Card -->
           <div
+            data-aos="fade-up"
+            data-aos-delay="150"
             class="mt-8 rounded-2xl border border-white/10 bg-surface p-6 sm:p-7"
           >
             <p class="font-mono text-xs uppercase text-ink-muted">
@@ -110,16 +119,21 @@ const mailtoHref = computed(() => {
             </div>
           </div>
 
-          <!-- Social Rows (Das Grüne interactive row style) -->
+          <!-- Social Rows -->
           <div class="mt-10">
-            <h2 class="font-display text-xl font-bold uppercase text-ink-light">
+            <h2
+              data-aos="fade-right"
+              class="font-display text-xl font-bold uppercase text-ink-light"
+            >
               {{ t("contact.socialsHeading") }}<span class="text-lime">.</span>
             </h2>
             <div class="mt-4 divide-y divide-white/10 border-y border-white/10">
               <a
-                v-for="social in profile.socials"
+                v-for="(social, idx) in profile.socials"
                 :key="social.name"
                 data-testid="social-row"
+                data-aos="fade-up"
+                :data-aos-delay="idx * 60"
                 :href="social.url"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -147,7 +161,7 @@ const mailtoHref = computed(() => {
         </div>
 
         <!-- Right Column: Quick Mailto Message Composer -->
-        <div class="lg:col-span-6">
+        <div data-aos="fade-left" data-aos-delay="120" class="lg:col-span-6">
           <div
             class="rounded-[2rem] border border-white/10 bg-surface p-6 sm:p-10"
           >

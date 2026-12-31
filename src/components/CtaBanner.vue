@@ -20,6 +20,7 @@ const { t } = useLocale();
 
       <!-- Subtle geometric star accents -->
       <div
+        data-aos="fade-down"
         class="relative mb-6 flex items-center justify-center gap-5 text-lime/65"
         aria-hidden="true"
       >
@@ -35,6 +36,8 @@ const { t } = useLocale();
       </div>
 
       <h2
+        data-aos="fade-up"
+        data-aos-delay="80"
         class="font-display relative mx-auto max-w-3xl text-2xl font-extrabold uppercase leading-[1.02] sm:text-4xl md:text-5xl lg:text-6xl"
       >
         <DecryptedText
@@ -60,7 +63,11 @@ const { t } = useLocale();
         </span>
       </h2>
 
-      <div class="relative mt-9 flex flex-wrap items-center justify-center gap-3.5">
+      <div
+        data-aos="fade-up"
+        data-aos-delay="160"
+        class="relative mt-9 flex flex-wrap items-center justify-center gap-3.5"
+      >
         <RouterLink
           to="/contact"
           class="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-7 py-3 text-sm font-semibold uppercase tracking-wide text-ink-dark transition-transform duration-200 hover:-translate-y-0.5 hover:bg-lime-bright"

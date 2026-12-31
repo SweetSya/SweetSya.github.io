@@ -13,9 +13,9 @@ const { t } = useLocale();
       <div class="flex flex-col items-center text-center">
         <RouterLink
           to="/"
-          class="font-display text-3xl font-extrabold tracking-tight text-lime transition-opacity hover:opacity-85 sm:text-4xl"
+          class="font-display text-3xl font-extrabold tracking-tight text-ink-light transition-opacity hover:opacity-85 sm:text-4xl"
         >
-          {{ profile.brand }}
+          Sy<span class="text-lime">A</span>
         </RouterLink>
 
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">

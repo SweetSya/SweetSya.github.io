@@ -37,7 +37,7 @@ watch(
         to="/"
         class="font-display text-xl font-extrabold tracking-tight text-ink-light transition-colors hover:text-lime"
       >
-        Sweet<span class="text-lime">Sya</span>
+        Sy<span class="text-lime">A</span>
       </RouterLink>
 
       <!-- Desktop Nav -->

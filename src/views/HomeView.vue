@@ -1,7 +1,6 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from "vue";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ref, computed, watch, nextTick } from "vue";
+import AOS from "aos";
 import { ArrowUpRight, Award, Briefcase, Code2 } from "lucide-vue-next";
 import DecryptedText from "@/components/DecryptedText.vue";
 import MarqueeStrip from "@/components/MarqueeStrip.vue";
@@ -12,7 +11,6 @@ import { useLocale } from "@/composables/useLocale.js";
 import { projects, projectCategories } from "@/data/projects.js";
 
 const { t, pick } = useLocale();
-const rootEl = ref(null);
 const activeCategory = ref("all");
 
 const homeCategories = computed(() =>
@@ -30,6 +28,12 @@ const displayedProjects = computed(() => {
   return projects.filter((p) => p.category === activeCategory.value).slice(0, 5);
 });
 
+watch(activeCategory, () => {
+  nextTick(() => {
+    AOS.refreshHard();
+  });
+});
+
 function bentoSpanClass(index, total) {
   if (total === 5) {
     if (index === 0) return "md:col-span-4";
@@ -41,67 +45,20 @@ function bentoSpanClass(index, total) {
   if (total === 3) return "md:col-span-2";
   return "md:col-span-3";
 }
-
-let gsapCtx = null;
-
-onMounted(() => {
-  if (
-    typeof window === "undefined" ||
-    typeof window.matchMedia !== "function" ||
-    !rootEl.value
-  ) {
-    return;
-  }
-
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) return;
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  gsapCtx = gsap.context(() => {
-    gsap.from(".hero-reveal", {
-      y: 14,
-      duration: 0.5,
-      stagger: 0.06,
-      ease: "power3.out",
-      clearProps: "transform",
-    });
-
-    gsap.utils.toArray(".section-reveal").forEach((el) => {
-      gsap.from(el, {
-        y: 20,
-        duration: 0.55,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 88%",
-          once: true,
-        },
-      });
-    });
-  }, rootEl.value);
-});
-
-onUnmounted(() => {
-  if (gsapCtx) {
-    gsapCtx.revert();
-    gsapCtx = null;
-  }
-});
 </script>
 
 <template>
-  <div ref="rootEl">
+  <div>
     <!-- 1. WHITE-ON-BLACK HERO WITH CYAN ACCENTS & DECRYPTED TEXT -->
     <section
       class="relative overflow-x-clip bg-canvas pt-24 pb-14 text-ink-light sm:pt-28 sm:pb-20"
     >
       <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <!-- Giant 2-Line Display Headline + Inline Visual Pill -->
-        <div class="hero-reveal">
+        <div>
           <div class="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
             <h1
+              data-aos="fade-up"
               class="font-display text-[1.85rem] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] text-ink-light sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.6rem]"
             >
               <DecryptedText
@@ -120,6 +77,8 @@ onUnmounted(() => {
             <!-- Inline Editorial Pill -->
             <RouterLink
               to="/projects"
+              data-aos="fade-left"
+              data-aos-delay="120"
               :aria-label="t('hero.exploreProjects')"
               class="group relative hidden h-14 w-44 shrink-0 items-center overflow-hidden rounded-full border border-white/25 bg-surface lg:inline-flex lg:h-[4.25rem] lg:w-56"
             >
@@ -141,6 +100,8 @@ onUnmounted(() => {
             class="mt-2 grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-8"
           >
             <p
+              data-aos="fade-up"
+              data-aos-delay="80"
               class="font-display text-[1.85rem] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] text-ink-light sm:text-5xl md:text-6xl lg:col-span-7 lg:text-[4rem] xl:text-[4.6rem]"
             >
               <DecryptedText
@@ -157,6 +118,8 @@ onUnmounted(() => {
               /><span class="text-lime">.</span>
             </p>
             <p
+              data-aos="fade-left"
+              data-aos-delay="160"
               class="max-w-md text-sm leading-relaxed text-ink-muted sm:text-base lg:col-span-5 lg:justify-self-end"
             >
               {{ t("hero.introLead")
@@ -183,9 +146,11 @@ onUnmounted(() => {
 
         <!-- Credential Pills + Hairline Rule -->
         <div
-          class="hero-reveal mt-8 flex flex-wrap items-center gap-2.5 border-t border-white/12 pt-5"
+          class="mt-8 flex flex-wrap items-center gap-2.5 border-t border-white/12 pt-5"
         >
           <span
+            data-aos="fade-up"
+            data-aos-delay="100"
             class="inline-flex items-center gap-1.5 rounded-full border border-lime/45 bg-lime/10 px-4 py-1.5 font-mono text-xs font-semibold text-lime"
           >
             <Code2 class="h-3.5 w-3.5" aria-hidden="true" />
@@ -196,6 +161,8 @@ onUnmounted(() => {
             href="https://cepatjadiweb.id/"
             target="_blank"
             rel="noopener noreferrer"
+            data-aos="fade-up"
+            data-aos-delay="170"
             class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-surface/80 px-4 py-1.5 font-mono text-xs font-medium text-ink-light transition-colors hover:border-lime hover:text-lime"
           >
             <Briefcase class="h-3.5 w-3.5 text-lime" aria-hidden="true" />
@@ -204,6 +171,8 @@ onUnmounted(() => {
 
           <RouterLink
             to="/about"
+            data-aos="fade-up"
+            data-aos-delay="240"
             class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-surface/80 px-4 py-1.5 font-mono text-xs font-medium text-ink-light transition-colors hover:border-lime hover:text-lime"
           >
             <Award class="h-3.5 w-3.5 text-lime" aria-hidden="true" />
@@ -212,7 +181,11 @@ onUnmounted(() => {
         </div>
 
         <!-- Centerpiece Rounded Artwork Card + Oversized Corner Arrow CTA -->
-        <div class="hero-reveal relative mt-10">
+        <div
+          data-aos="zoom-in-up"
+          data-aos-delay="150"
+          class="relative mt-10"
+        >
           <!-- Signature Circular Arrow Button Overlapping Top-Right -->
           <RouterLink
             to="/projects"
@@ -269,13 +242,14 @@ onUnmounted(() => {
     <!-- 3. INTERACTIVE CAPABILITIES ("WHAT I BUILD .") -->
     <section
       id="services"
-      class="section-reveal mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+      class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
     >
       <div
         class="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
       >
         <div class="max-w-xl">
           <h2
+            data-aos="fade-right"
             class="font-display text-2xl font-extrabold uppercase tracking-tight text-ink-light sm:text-4xl lg:text-5xl"
           >
             <DecryptedText
@@ -290,12 +264,20 @@ onUnmounted(() => {
               scramble-color="#61f5e1"
             /><span class="text-lime">.</span>
           </h2>
-          <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+          <p
+            data-aos="fade-up"
+            data-aos-delay="80"
+            class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base"
+          >
             {{ t("services.subtitle") }}
           </p>
         </div>
 
-        <div class="flex flex-wrap gap-2">
+        <div
+          data-aos="fade-left"
+          data-aos-delay="120"
+          class="flex flex-wrap gap-2"
+        >
           <RouterLink
             v-for="cat in homeCategories.filter((c) => c.id !== 'all')"
             :key="cat.id"
@@ -313,9 +295,10 @@ onUnmounted(() => {
     <!-- 4. EDITORIAL STATEMENT BLOCK -->
     <section
       data-testid="statement-block"
-      class="section-reveal mx-auto max-w-7xl px-5 py-6 sm:px-8 lg:px-12 lg:py-10"
+      class="mx-auto max-w-7xl px-5 py-6 sm:px-8 lg:px-12 lg:py-10"
     >
       <div
+        data-aos="zoom-in"
         class="rounded-[2rem] border border-white/10 bg-surface px-6 py-12 text-center sm:px-12 sm:py-16 lg:px-20 lg:py-24"
       >
         <p
@@ -365,12 +348,12 @@ onUnmounted(() => {
 
     <!-- 5. BEST PROJECTS BENTO GRID -->
     <section
-      class="section-reveal mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+      class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
     >
       <div
         class="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end"
       >
-        <div>
+        <div data-aos="fade-right">
           <h2
             class="font-display text-2xl font-extrabold uppercase tracking-tight text-ink-light sm:text-4xl lg:text-5xl"
           >
@@ -387,13 +370,17 @@ onUnmounted(() => {
             /><span class="text-lime">.</span>
           </h2>
         </div>
-        <p class="max-w-md text-sm leading-relaxed text-ink-muted sm:text-base">
+        <p
+          data-aos="fade-left"
+          data-aos-delay="80"
+          class="max-w-md text-sm leading-relaxed text-ink-muted sm:text-base"
+        >
           {{ t("bestProjects.subtitle") }}
         </p>
       </div>
 
       <!-- Category Filter Pills -->
-      <div class="mb-8 flex flex-wrap gap-2">
+      <div data-aos="fade-up" class="mb-8 flex flex-wrap gap-2">
         <button
           v-for="cat in homeCategories"
           :key="cat.id"
@@ -417,13 +404,15 @@ onUnmounted(() => {
           v-for="(project, idx) in displayedProjects"
           :key="project.slug"
           data-testid="bento-item"
+          data-aos="fade-up"
+          :data-aos-delay="(idx % 3) * 90"
           :class="bentoSpanClass(idx, displayedProjects.length)"
         >
           <ProjectCard :project="project" variant="bento" />
         </div>
       </div>
 
-      <div class="mt-10 flex justify-center">
+      <div data-aos="fade-up" class="mt-10 flex justify-center">
         <RouterLink
           to="/projects"
           class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/20 px-7 py-3 text-sm font-semibold text-ink-light transition-colors hover:border-lime hover:bg-lime hover:text-ink-dark"

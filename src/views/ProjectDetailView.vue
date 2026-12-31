@@ -60,6 +60,7 @@ const hasPublicLinks = computed(
         <!-- Back Link -->
         <RouterLink
           to="/projects"
+          data-aos="fade-right"
           class="inline-flex items-center gap-2 font-mono text-xs text-ink-muted transition-colors hover:text-lime"
         >
           <ArrowLeft class="h-4 w-4" aria-hidden="true" />
@@ -71,7 +72,10 @@ const hasPublicLinks = computed(
           class="mt-6 flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end"
         >
           <div class="max-w-3xl">
-            <div class="flex flex-wrap items-center gap-2.5">
+            <div
+              data-aos="fade-up"
+              class="flex flex-wrap items-center gap-2.5"
+            >
               <span
                 class="rounded-full bg-lime px-3.5 py-1 font-mono text-xs font-semibold text-ink-dark"
               >
@@ -86,17 +90,27 @@ const hasPublicLinks = computed(
             </div>
 
             <h1
+              data-aos="fade-up"
+              data-aos-delay="70"
               class="font-display mt-4 text-3xl font-extrabold leading-tight text-ink-light sm:text-5xl lg:text-6xl"
             >
               {{ project.title }}
             </h1>
-            <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+            <p
+              data-aos="fade-up"
+              data-aos-delay="130"
+              class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg"
+            >
               {{ pick(project.summary) }}
             </p>
           </div>
 
           <!-- Conditional External Links (NEVER rendered for zstow / flowtomasi / slik-reader) -->
-          <div class="flex flex-wrap items-center gap-3">
+          <div
+            data-aos="fade-left"
+            data-aos-delay="120"
+            class="flex flex-wrap items-center gap-3"
+          >
             <a
               v-if="project.links.web"
               data-testid="external-project-link"
@@ -134,7 +148,7 @@ const hasPublicLinks = computed(
         </div>
 
         <!-- Gallery -->
-        <div class="mt-10">
+        <div data-aos="fade-up" data-aos-delay="80" class="mt-10">
           <h2 class="sr-only">{{ t("detail.gallery") }}</h2>
           <ProjectGallery :images="project.images" :title="project.title" />
         </div>
@@ -144,7 +158,7 @@ const hasPublicLinks = computed(
           class="mt-14 grid grid-cols-1 gap-10 border-t border-white/10 pt-12 lg:grid-cols-12"
         >
           <div class="space-y-10 lg:col-span-8">
-            <div>
+            <div data-aos="fade-up">
               <h2 class="font-display text-2xl font-bold uppercase text-ink-light">
                 {{ t("detail.overview") }}<span class="text-lime">.</span>
               </h2>
@@ -156,13 +170,18 @@ const hasPublicLinks = computed(
             </div>
 
             <div>
-              <h2 class="font-display text-2xl font-bold uppercase text-ink-light">
+              <h2
+                data-aos="fade-right"
+                class="font-display text-2xl font-bold uppercase text-ink-light"
+              >
                 {{ t("detail.highlights") }}<span class="text-lime">.</span>
               </h2>
               <ul class="mt-5 space-y-3.5">
                 <li
                   v-for="(point, idx) in pick(project.highlights)"
                   :key="idx"
+                  data-aos="fade-up"
+                  :data-aos-delay="idx * 70"
                   class="flex items-start gap-3 rounded-xl border border-white/10 bg-surface p-4 text-sm leading-relaxed text-ink-light/90 sm:text-base"
                 >
                   <CheckCircle2
@@ -175,7 +194,7 @@ const hasPublicLinks = computed(
             </div>
           </div>
 
-          <aside class="lg:col-span-4">
+          <aside data-aos="fade-left" class="lg:col-span-4">
             <div class="rounded-2xl border border-white/10 bg-surface p-6 sm:p-7">
               <h2 class="font-display text-lg font-bold uppercase text-lime">
                 {{ t("detail.techStack") }}
@@ -201,6 +220,7 @@ const hasPublicLinks = computed(
         >
           <RouterLink
             :to="{ name: 'project-detail', params: { slug: adjacent.prev.slug } }"
+            data-aos="fade-right"
             class="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-surface p-5 transition-colors hover:border-lime/60"
           >
             <div class="min-w-0">
@@ -221,6 +241,7 @@ const hasPublicLinks = computed(
 
           <RouterLink
             :to="{ name: 'project-detail', params: { slug: adjacent.next.slug } }"
+            data-aos="fade-left"
             class="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-surface p-5 text-right transition-colors hover:border-lime/60"
           >
             <ArrowRight

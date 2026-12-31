@@ -99,7 +99,9 @@ describe("Portfolio v2 Data Integrity & Privacy", () => {
     expect(adjFirst.next.slug).toBe("zstow");
   });
 
-  it("includes all 6 LinkedIn/CV work experiences in reverse-chronological order and Kemenkumham patent", () => {
+  it("includes all 6 LinkedIn/CV work experiences in reverse-chronological order, SyA brand, web category for attendance-app, and Kemenkumham patent", () => {
+    expect(profile.brand).toBe("SyA");
+    expect(getProjectBySlug("attendance-app")?.category).toBe("web");
     expect(experiences).toHaveLength(6);
     expect(experiences[0].company).toContain("CepatJadiWeb");
     expect(experiences[1].company).toContain("Citilink");

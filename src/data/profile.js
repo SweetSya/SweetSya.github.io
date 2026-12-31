@@ -1,5 +1,5 @@
 export const profile = {
-  brand: "SweetSya",
+  brand: "SyA",
   fullName: "Sultan Hakim Herrysan",
   displayName: "Sultan Herrysan",
   nickname: "Herry",
