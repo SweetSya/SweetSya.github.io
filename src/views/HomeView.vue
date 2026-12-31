@@ -265,14 +265,14 @@ function bentoSpanClass(index, total) {
       <ServiceRowList :services="t('services.items')" />
     </section>
 
-    <!-- 4. EDITORIAL STATEMENT BLOCK -->
+    <!-- 4. EDITORIAL STATEMENT BLOCK (Borderless, hairline dividers) -->
     <section
       data-testid="statement-block"
       class="mx-auto max-w-7xl px-5 py-6 sm:px-8 lg:px-12 lg:py-10"
     >
       <div
-        data-aos="zoom-in"
-        class="rounded-[2rem] border border-white/10 bg-surface px-6 py-12 text-center sm:px-12 sm:py-16 lg:px-20 lg:py-24"
+        data-aos="fade-up"
+        class="border-y border-white/10 py-14 text-center sm:py-20 lg:py-24"
       >
         <p
           class="font-display mx-auto max-w-5xl text-2xl font-bold uppercase leading-[1.28] tracking-tight text-ink-light sm:text-4xl lg:text-5xl"

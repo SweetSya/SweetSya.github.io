@@ -18,10 +18,10 @@ const { pick } = useLocale();
 </script>
 
 <template>
-  <!-- Bento Showcase Variant (HomeView) -->
+  <!-- Bento Showcase Variant (HomeView) — clean borderless visual -->
   <article
     v-if="variant === 'bento'"
-    class="group relative overflow-hidden rounded-2xl border border-white/10 bg-surface"
+    class="group relative overflow-hidden rounded-xl bg-canvas"
   >
     <RouterLink
       :to="{ name: 'project-detail', params: { slug: project.slug } }"
@@ -35,12 +35,10 @@ const { pick } = useLocale();
           class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
-        <!-- Permanent subtle bottom scrim + stronger hover overlay -->
         <div
           class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent transition-opacity duration-300"
         />
 
-        <!-- Top-right Acid Lime Arrow Box -->
         <span
           class="absolute top-3.5 right-3.5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-lime text-ink-dark opacity-90 shadow-md transition-transform duration-200 group-hover:scale-105 group-hover:opacity-100"
           aria-hidden="true"
@@ -48,7 +46,6 @@ const { pick } = useLocale();
           <ArrowUpRight class="h-5 w-5" />
         </span>
 
-        <!-- Bottom Meta Overlay -->
         <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
           <div class="flex flex-wrap items-center gap-2">
             <span
@@ -73,16 +70,16 @@ const { pick } = useLocale();
     </RouterLink>
   </article>
 
-  <!-- Catalog Grid Variant (ProjectsView) -->
+  <!-- Editorial Flat Variant (ProjectsView) — border-b only, unified canvas -->
   <article
     v-else
-    class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface transition-colors duration-200 hover:border-lime/50"
+    class="group flex flex-col border-b border-white/10 pb-7 transition-colors duration-200 hover:border-lime/50"
   >
     <RouterLink
       :to="{ name: 'project-detail', params: { slug: project.slug } }"
       class="flex h-full flex-col"
     >
-      <div class="relative aspect-[16/10] w-full overflow-hidden bg-canvas">
+      <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-canvas">
         <img
           :src="project.images[0]"
           :alt="project.title"
@@ -90,7 +87,7 @@ const { pick } = useLocale();
           class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
         />
         <span
-          class="absolute top-3 left-3 rounded-full border border-white/15 bg-canvas/85 px-3 py-1 font-mono text-[11px] font-medium text-lime backdrop-blur-sm"
+          class="absolute top-3 left-3 rounded-full bg-canvas/85 px-3 py-1 font-mono text-[11px] font-medium text-lime backdrop-blur-sm"
         >
           {{ pick(project.status) }}
         </span>
@@ -102,7 +99,7 @@ const { pick } = useLocale();
         </span>
       </div>
 
-      <div class="flex flex-1 flex-col p-5 sm:p-6">
+      <div class="flex flex-1 flex-col pt-5">
         <div
           class="flex items-center justify-between font-mono text-xs text-ink-muted tabular-nums"
         >
@@ -118,17 +115,17 @@ const { pick } = useLocale();
           {{ pick(project.summary) }}
         </p>
 
-        <ul class="mt-4 flex flex-wrap gap-1.5">
+        <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1.5">
           <li
             v-for="tech in project.stack.slice(0, 4)"
             :key="tech"
-            class="rounded-md bg-surface-elevated px-2.5 py-1 font-mono text-[11px] text-ink-light/85"
+            class="border-b border-white/15 pb-0.5 font-mono text-[11px] text-ink-light/80"
           >
             {{ tech }}
           </li>
           <li
             v-if="project.stack.length > 4"
-            class="rounded-md bg-surface-elevated px-2.5 py-1 font-mono text-[11px] text-ink-muted"
+            class="font-mono text-[11px] text-ink-muted"
           >
             +{{ project.stack.length - 4 }}
           </li>

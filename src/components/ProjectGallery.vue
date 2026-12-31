@@ -36,10 +36,8 @@ function step(delta) {
 
 <template>
   <div class="space-y-4">
-    <!-- Active Featured Frame -->
-    <div
-      class="group relative overflow-hidden rounded-2xl border border-white/10 bg-surface"
-    >
+    <!-- Active Featured Frame — clean borderless presentation -->
+    <div class="group relative overflow-hidden bg-canvas">
       <button
         type="button"
         data-testid="gallery-open-lightbox"
@@ -48,7 +46,7 @@ function step(delta) {
         @click="lightboxIndex = activeIndex"
       >
         <div
-          class="flex max-h-[560px] min-h-[260px] w-full items-center justify-center bg-canvas/80 p-2 sm:min-h-[420px] sm:p-4"
+          class="flex max-h-[560px] min-h-[260px] w-full items-center justify-center py-2 sm:min-h-[420px]"
         >
           <img
             data-testid="gallery-main-img"
@@ -61,10 +59,10 @@ function step(delta) {
 
       <!-- Overlay Controls -->
       <div
-        class="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between"
+        class="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between"
       >
         <span
-          class="rounded-full border border-white/15 bg-canvas/85 px-3 py-1 font-mono text-xs text-lime tabular-nums backdrop-blur-sm"
+          class="rounded-full bg-canvas/85 px-3 py-1 font-mono text-xs text-lime tabular-nums backdrop-blur-sm"
         >
           {{ activeIndex + 1 }} / {{ images.length }}
         </span>
@@ -74,7 +72,7 @@ function step(delta) {
             v-if="images.length > 1"
             type="button"
             aria-label="Previous screenshot"
-            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-canvas/85 text-ink-light backdrop-blur-sm transition-colors hover:border-lime hover:text-lime"
+            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-canvas/85 text-ink-light backdrop-blur-sm transition-colors hover:text-lime"
             @click="step(-1)"
           >
             <ChevronLeft class="h-4 w-4" aria-hidden="true" />
@@ -83,7 +81,7 @@ function step(delta) {
             v-if="images.length > 1"
             type="button"
             aria-label="Next screenshot"
-            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-canvas/85 text-ink-light backdrop-blur-sm transition-colors hover:border-lime hover:text-lime"
+            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-canvas/85 text-ink-light backdrop-blur-sm transition-colors hover:text-lime"
             @click="step(1)"
           >
             <ChevronRight class="h-4 w-4" aria-hidden="true" />
@@ -114,11 +112,11 @@ function step(delta) {
         data-testid="gallery-thumb"
         :aria-label="`Select screenshot ${idx + 1}`"
         :aria-current="activeIndex === idx ? 'true' : undefined"
-        class="relative h-20 w-32 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 bg-surface transition-all"
+        class="relative h-20 w-32 shrink-0 cursor-pointer overflow-hidden rounded-lg border-b-2 bg-canvas transition-all"
         :class="
           activeIndex === idx
             ? 'border-lime opacity-100'
-            : 'border-white/10 opacity-60 hover:opacity-95'
+            : 'border-transparent opacity-50 hover:opacity-90'
         "
         @click="activeIndex = idx"
       >

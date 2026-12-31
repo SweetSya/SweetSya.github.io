@@ -176,13 +176,13 @@ const hasPublicLinks = computed(
               >
                 {{ t("detail.highlights") }}<span class="text-lime">.</span>
               </h2>
-              <ul class="mt-5 space-y-3.5">
+              <ul class="mt-5 divide-y divide-white/10 border-b border-white/10">
                 <li
                   v-for="(point, idx) in pick(project.highlights)"
                   :key="idx"
                   data-aos="fade-up"
                   :data-aos-delay="idx * 70"
-                  class="flex items-start gap-3 rounded-xl border border-white/10 bg-surface p-4 text-sm leading-relaxed text-ink-light/90 sm:text-base"
+                  class="flex items-start gap-3.5 py-4 text-sm leading-relaxed text-ink-light/90 sm:text-base"
                 >
                   <CheckCircle2
                     class="mt-0.5 h-5 w-5 shrink-0 text-lime"
@@ -195,15 +195,15 @@ const hasPublicLinks = computed(
           </div>
 
           <aside data-aos="fade-left" class="lg:col-span-4">
-            <div class="rounded-2xl border border-white/10 bg-surface p-6 sm:p-7">
+            <div class="border-b border-white/10 pb-6">
               <h2 class="font-display text-lg font-bold uppercase text-lime">
                 {{ t("detail.techStack") }}
               </h2>
-              <ul class="mt-4 flex flex-wrap gap-2">
+              <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2.5">
                 <li
                   v-for="tech in project.stack"
                   :key="tech"
-                  class="rounded-lg border border-white/10 bg-canvas px-3 py-1.5 font-mono text-xs text-ink-light"
+                  class="border-b border-white/15 pb-1 font-mono text-xs text-ink-light"
                 >
                   {{ tech }}
                 </li>
@@ -216,12 +216,12 @@ const hasPublicLinks = computed(
         <nav
           v-if="adjacent.prev && adjacent.next"
           aria-label="Adjacent projects"
-          class="mt-16 grid grid-cols-1 gap-4 border-t border-white/10 pt-10 sm:grid-cols-2"
+          class="mt-16 grid grid-cols-1 gap-8 border-t border-white/10 pt-8 sm:grid-cols-2"
         >
           <RouterLink
             :to="{ name: 'project-detail', params: { slug: adjacent.prev.slug } }"
             data-aos="fade-right"
-            class="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-surface p-5 transition-colors hover:border-lime/60"
+            class="group flex items-center justify-between gap-4 border-b border-white/10 pb-5 transition-colors hover:border-lime"
           >
             <div class="min-w-0">
               <span class="font-mono text-xs text-ink-muted">
@@ -242,7 +242,7 @@ const hasPublicLinks = computed(
           <RouterLink
             :to="{ name: 'project-detail', params: { slug: adjacent.next.slug } }"
             data-aos="fade-left"
-            class="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-surface p-5 text-right transition-colors hover:border-lime/60"
+            class="group flex items-center justify-between gap-4 border-b border-white/10 pb-5 text-right transition-colors hover:border-lime"
           >
             <ArrowRight
               class="h-5 w-5 shrink-0 text-ink-muted transition-colors group-hover:text-lime"

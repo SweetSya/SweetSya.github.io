@@ -76,11 +76,11 @@ const mailtoHref = computed(() => {
             {{ t("contact.subtitle") }}
           </p>
 
-          <!-- Email Highlight Card -->
+          <!-- Email Highlight Block (border-b editorial style) -->
           <div
             data-aos="fade-up"
             data-aos-delay="150"
-            class="mt-8 rounded-2xl border border-white/10 bg-surface p-6 sm:p-7"
+            class="mt-8 border-y border-white/10 py-6"
           >
             <p class="font-mono text-xs uppercase text-ink-muted">
               {{ t("contact.emailLabel") }}
@@ -160,16 +160,14 @@ const mailtoHref = computed(() => {
           </div>
         </div>
 
-        <!-- Right Column: Quick Mailto Message Composer -->
+        <!-- Right Column: Quick Mailto Message Composer (Borderless, underlined inputs) -->
         <div data-aos="fade-left" data-aos-delay="120" class="lg:col-span-6">
-          <div
-            class="rounded-[2rem] border border-white/10 bg-surface p-6 sm:p-10"
-          >
+          <div class="border-t border-white/10 pt-8 lg:border-t-0 lg:pt-0">
             <h2 class="font-display text-2xl font-bold uppercase text-ink-light">
               {{ t("contact.formHeading") }}<span class="text-lime">.</span>
             </h2>
 
-            <form class="mt-6 space-y-5" @submit.prevent>
+            <form class="mt-6 space-y-6" @submit.prevent>
               <div>
                 <label
                   for="contact-name"
@@ -183,7 +181,7 @@ const mailtoHref = computed(() => {
                   name="name"
                   type="text"
                   :placeholder="t('contact.namePlaceholder')"
-                  class="mt-2 w-full rounded-xl border border-white/15 bg-canvas px-4 py-3 text-sm text-ink-light placeholder:text-ink-muted/60 focus:border-lime focus:outline-none"
+                  class="mt-2 w-full border-b border-white/15 bg-transparent px-1 py-3 text-sm text-ink-light placeholder:text-ink-muted/60 transition-colors focus:border-lime focus:outline-none"
                 />
               </div>
 
@@ -200,7 +198,7 @@ const mailtoHref = computed(() => {
                   name="topic"
                   type="text"
                   :placeholder="t('contact.topicPlaceholder')"
-                  class="mt-2 w-full rounded-xl border border-white/15 bg-canvas px-4 py-3 text-sm text-ink-light placeholder:text-ink-muted/60 focus:border-lime focus:outline-none"
+                  class="mt-2 w-full border-b border-white/15 bg-transparent px-1 py-3 text-sm text-ink-light placeholder:text-ink-muted/60 transition-colors focus:border-lime focus:outline-none"
                 />
               </div>
 
@@ -217,7 +215,7 @@ const mailtoHref = computed(() => {
                   name="message"
                   rows="5"
                   :placeholder="t('contact.messagePlaceholder')"
-                  class="mt-2 w-full rounded-xl border border-white/15 bg-canvas px-4 py-3 text-sm text-ink-light placeholder:text-ink-muted/60 focus:border-lime focus:outline-none"
+                  class="mt-2 w-full border-b border-white/15 bg-transparent px-1 py-3 text-sm text-ink-light placeholder:text-ink-muted/60 transition-colors focus:border-lime focus:outline-none"
                 />
               </div>
 

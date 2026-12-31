@@ -66,7 +66,7 @@ const { t, pick } = useLocale();
         <div class="flex flex-col justify-between gap-6 lg:col-span-5">
           <blockquote
             data-aos="fade-left"
-            class="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8"
+            class="border-b border-white/10 pb-6"
           >
             <p class="font-display text-xl font-bold leading-snug text-lime sm:text-2xl">
               “{{ pick(profile.motto) }}”
@@ -76,7 +76,7 @@ const { t, pick } = useLocale();
             </footer>
           </blockquote>
 
-          <div class="grid grid-cols-3 gap-3 border-t border-white/10 pt-5">
+          <div class="grid grid-cols-3 gap-3 border-b border-white/10 pb-5">
             <div data-aos="fade-up" data-aos-delay="60">
               <p class="font-display text-3xl font-extrabold text-lime tabular-nums">
                 13+
@@ -107,9 +107,7 @@ const { t, pick } = useLocale();
     </section>
 
     <!-- Work Experience Timeline -->
-    <section
-      class="border-t border-white/10 bg-surface/40 py-16 lg:py-24"
-    >
+    <section class="border-t border-white/10 py-16 lg:py-24">
       <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <h2
           data-aos="fade-right"
@@ -168,7 +166,7 @@ const { t, pick } = useLocale();
 
               <p
                 v-if="exp.confidentialityNote"
-                class="mt-4 inline-flex items-start gap-2 rounded-xl border border-white/10 bg-canvas px-3.5 py-2.5 font-mono text-xs text-ink-muted"
+                class="mt-4 inline-flex items-start gap-2 border-b border-white/10 pb-2 font-mono text-xs text-ink-muted"
               >
                 <ShieldCheck
                   class="mt-0.5 h-4 w-4 shrink-0 text-lime"
@@ -282,10 +280,8 @@ const { t, pick } = useLocale();
       </div>
     </section>
 
-    <!-- Competency / Tech Stack Grid -->
-    <section
-      class="border-t border-white/10 bg-surface/35 py-16 lg:py-24"
-    >
+    <!-- Competency / Tech Stack Grid (Editorial border-b rows, no boxed cards) -->
+    <section class="border-t border-white/10 py-16 lg:py-24">
       <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <h2
           data-aos="fade-right"
@@ -294,23 +290,23 @@ const { t, pick } = useLocale();
           {{ t("about.skillsHeading") }}<span class="text-lime">.</span>
         </h2>
 
-        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
           <div
             v-for="(cat, idx) in skillCategories"
             :key="cat.id"
             data-testid="skill-category"
             data-aos="fade-up"
             :data-aos-delay="(idx % 2) * 100"
-            class="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8"
+            class="border-b border-white/10 pb-8"
           >
             <h3 class="font-display text-xl font-bold text-lime">
               {{ pick(cat.title) }}
             </h3>
-            <ul class="mt-5 flex flex-wrap gap-2.5">
+            <ul class="mt-5 flex flex-wrap gap-3">
               <li
                 v-for="item in cat.items"
                 :key="item.name"
-                class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-canvas px-3 py-2 text-sm text-ink-light"
+                class="inline-flex items-center gap-2 border-b border-white/10 pb-1.5 text-sm text-ink-light"
               >
                 <span
                   v-if="item.icon"

@@ -69,7 +69,7 @@ const router = createRouter({
     if (to.hash) {
       return { el: to.hash, behavior: "smooth" };
     }
-    return { top: 0, behavior: "auto" };
+    return { top: 0, left: 0, behavior: "instant" };
   },
 });
 

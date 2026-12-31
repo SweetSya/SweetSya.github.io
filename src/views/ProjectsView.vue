@@ -115,7 +115,7 @@ function countFor(categoryId) {
 
       <p
         v-else
-        class="mt-16 rounded-2xl border border-white/10 bg-surface py-16 text-center text-ink-muted"
+        class="mt-16 border-y border-white/10 py-16 text-center text-ink-muted"
       >
         {{ t("projectsPage.empty") }}
       </p>
