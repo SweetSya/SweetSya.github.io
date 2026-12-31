@@ -101,7 +101,7 @@ onUnmounted(() => {
         <div class="hero-reveal">
           <div class="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
             <h1
-              class="font-display text-[1.75rem] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-5xl md:text-6xl lg:text-[3.9rem] xl:text-[4.5rem]"
+              class="font-display text-[2.15rem] font-extrabold uppercase leading-[0.94] tracking-[-0.035em] sm:text-5xl md:text-6xl lg:text-[3.85rem] xl:text-[4.45rem]"
             >
               {{ t("hero.line1") }}
             </h1>
@@ -130,12 +130,12 @@ onUnmounted(() => {
             class="mt-2 grid grid-cols-1 items-end gap-5 lg:grid-cols-12 lg:gap-8"
           >
             <p
-              class="font-display text-[1.75rem] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-5xl md:text-6xl lg:col-span-7 lg:text-[3.9rem] xl:text-[4.5rem]"
+              class="font-display text-[2.15rem] font-extrabold uppercase leading-[0.94] tracking-[-0.035em] sm:text-5xl md:text-6xl lg:col-span-8 lg:text-[3.85rem] xl:text-[4.45rem]"
             >
               {{ t("hero.line2") }}
             </p>
             <p
-              class="max-w-md text-sm leading-relaxed text-ink-dark/80 sm:text-base lg:col-span-5 lg:justify-self-end"
+              class="max-w-sm text-sm leading-relaxed text-ink-dark/80 sm:text-base lg:col-span-4 lg:justify-self-end"
             >
               {{ t("hero.intro") }}
             </p>

@@ -102,9 +102,19 @@ describe("Media & Interactive Components", () => {
 
     const rows = wrapper.findAll('[data-testid="service-row"]');
     expect(rows).toHaveLength(2);
+
+    // Background image layer exists on each row (always visible on mobile, revealed on hover/active on desktop)
+    const bgLayer = rows[1].find('[data-testid="service-row-bg"]');
+    expect(bgLayer.exists()).toBe(true);
+    expect(bgLayer.classes()).toContain("opacity-100");
+    expect(bgLayer.classes()).toContain("lg:opacity-0");
+
     await rows[1].trigger("mouseenter");
     expect(rows[1].attributes("data-active")).toBe("true");
     expect(rows[1].find("a").attributes("href")).toBe("/projects?category=saas");
+
+    await rows[1].trigger("mouseleave");
+    expect(rows[1].attributes("data-active")).toBe("false");
   });
 
   it("ProjectCard renders title, status, cover image, and links to /projects/:slug", async () => {

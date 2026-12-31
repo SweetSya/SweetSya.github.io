@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-lime: #c6f926;
-  --color-lime-bright: #d4ff4d;
+  --color-lime: #61f5e1;
+  --color-lime-bright: #8eefdc;
   --color-ink-dark: #111111;
   --color-canvas: #121212;
   --color-surface: #1c1c1c;

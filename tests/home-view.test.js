@@ -23,9 +23,10 @@ describe("HomeView (Das Grüne Adaptation)", () => {
     resetLocaleForTesting();
   });
 
-  it("renders Acid-Lime hero with Sultan Herrysan badges, hero-art.webp, and CTA to /projects", async () => {
+  it("renders hero with Sultan Herrysan large display name, badges, hero-art.webp, and CTA to /projects", async () => {
     const wrapper = await mountHome();
-    expect(wrapper.text()).toContain("MEMBANGUN");
+    expect(wrapper.text()).toContain("SULTAN");
+    expect(wrapper.text()).toContain("HERRYSAN");
     expect(wrapper.text()).toContain("Full Stack Engineer");
     expect(wrapper.text()).toContain("Founder @ CepatJadiWeb.id");
     expect(wrapper.text()).toContain("EC002026004069");
@@ -58,16 +59,18 @@ describe("HomeView (Das Grüne Adaptation)", () => {
     wrapper.unmount();
   });
 
-  it("updates hero headline and statement block immediately on locale switch", async () => {
+  it("updates hero intro and statement block immediately on locale switch while keeping name SULTAN HERRYSAN", async () => {
     const wrapper = await mountHome();
     const { setLocale } = useLocale();
-    expect(wrapper.text()).toContain("MEMBANGUN");
+    expect(wrapper.text()).toContain("SULTAN");
+    expect(wrapper.text()).toContain("HERRYSAN");
+    expect(wrapper.text()).toContain("TEKNOLOGI BUKAN");
 
     setLocale("en");
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.text()).toContain("BUILDING");
-    expect(wrapper.text()).toContain("DIGITAL SYSTEMS");
+    expect(wrapper.text()).toContain("SULTAN");
+    expect(wrapper.text()).toContain("HERRYSAN");
     expect(wrapper.text()).toContain("A PROBLEM-SOLVING");
     wrapper.unmount();
   });
