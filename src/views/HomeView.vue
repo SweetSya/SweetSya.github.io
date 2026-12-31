@@ -37,14 +37,14 @@ watch(activeCategory, () => {
 
 function bentoSpanClass(index, total) {
   if (total === 5) {
-    if (index === 0) return "md:col-span-4";
-    if (index === 1) return "md:col-span-2";
-    return "md:col-span-2";
+    if (index === 0) return "md:col-span-4 md:h-[400px] lg:h-[440px]";
+    if (index === 1) return "md:col-span-2 md:h-[400px] lg:h-[440px]";
+    return "md:col-span-2 md:h-[290px] lg:h-[320px]";
   }
-  if (total === 1) return "md:col-span-6";
-  if (total === 2) return "md:col-span-3";
-  if (total === 3) return "md:col-span-2";
-  return "md:col-span-3";
+  if (total === 1) return "md:col-span-6 md:h-[420px] lg:h-[460px]";
+  if (total === 2) return "md:col-span-3 md:h-[360px] lg:h-[400px]";
+  if (total === 3) return "md:col-span-2 md:h-[320px] lg:h-[350px]";
+  return "md:col-span-3 md:h-[340px] lg:h-[370px]";
 }
 </script>
 

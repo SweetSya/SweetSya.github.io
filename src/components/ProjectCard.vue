@@ -21,13 +21,15 @@ const { pick } = useLocale();
   <!-- Bento Showcase Variant (HomeView) — clean borderless visual -->
   <article
     v-if="variant === 'bento'"
-    class="group relative overflow-hidden rounded-xl bg-canvas"
+    class="group relative h-full overflow-hidden rounded-xl bg-canvas"
   >
     <RouterLink
       :to="{ name: 'project-detail', params: { slug: project.slug } }"
       class="block h-full w-full"
     >
-      <div class="relative aspect-[16/10] w-full overflow-hidden bg-canvas">
+      <div
+        class="relative aspect-[16/10] h-full w-full overflow-hidden bg-canvas md:aspect-auto"
+      >
         <img
           :src="project.images[0]"
           :alt="project.title"
