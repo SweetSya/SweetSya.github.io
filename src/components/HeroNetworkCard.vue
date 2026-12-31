@@ -203,7 +203,7 @@ onUnmounted(() => {
   <div
     ref="cardRef"
     data-testid="hero-network-card"
-    class="group relative overflow-hidden rounded-[2rem] border border-white/12 bg-surface shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-colors duration-300 hover:border-lime/45 md:rounded-[2.75rem]"
+    class="group relative overflow-hidden rounded-[2rem] bg-canvas md:rounded-[2.75rem]"
     @mouseenter="handleMouseEnter"
     @mousemove="handlePointerMove"
     @mouseleave="handleMouseLeave"
@@ -239,9 +239,11 @@ onUnmounted(() => {
       }"
     />
 
-    <!-- Bottom Contrast Scrim -->
+    <!-- Seamless Edge Dissolve + Bottom Contrast Scrim -->
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas via-canvas/20 to-transparent"
+      style="box-shadow: inset 0 0 64px 28px var(--color-canvas)"
     />
 
     <!-- Quick-Jump Featured Work Strip -->
